@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>范氏铃 生日快乐</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    overflow:hidden;
+    background:#f5f0e8;
+    font-family:"SimHei","Microsoft Yahei";
+}
+
+/* ===== POPUP ===== */
+.popup{
+    position:fixed;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    background:#fff;
+    padding:35px;
+    border-radius:20px;
+    border:2px solid #d4c5b0;
+    box-shadow:0 0 25px rgba(212,197,176,.5);
+    text-align:center;
+    z-index:100;
+}
+.popup h1{color:#8a7a66;font-size:30px;margin-bottom:25px}
+.popup input{
+    width:220px;padding:12px;
+    border:2px solid #d4c5b0;
+    border-radius:10px;
+    text-align:center;
+    font-size:18px;
+}
+.popup button{
+    margin:0 10px;
+    padding:12px 30px;
+    background:#8a7a66;
+    border:none;
+    color:#fff;
+    border-radius:10px;
+    font-size:18px;
+}
+
+/* ===== BUBBLE ===== */
+.bubble-container{
+    position:relative;
+    width:100vw;height:100vh;
+    display:none;
+}
+.bubble{
+    position:absolute;
+    padding:15px 20px;
+    border-radius:18px 18px 18px 5px;
+    background:linear-gradient(135deg,#f0e6d6,#e6d9c3,#d4c5b0);
+    color:#5a4b38;
+    font-size:15px;
+    box-shadow:0 4px 12px rgba(138,122,102,.2);
+    z-index:10;
+    animation:pop .6s ease forwards;
+    max-width:200px;
+}
+@keyframes pop{
+    from{opacity:0;transform:scale(.6) translateY(20px)}
+    to{opacity:1;transform:scale(1)}
+}
+
+/* ===== PARTICLE PAGE ===== */
+.particle-container{
+    position:relative;
+    width:100vw;height:100vh;
+    display:none;
+    overflow:hidden;
+}
+
+/* <img src="https://drive.google.com/uc?id=1tXb4puoYjoOMYIGO60dioQ9L3glYp_ix" alt="生日快乐，栩宁哥的老婆" class="couple-img"> */
+.couple-img{
+    position:absolute;
+    top:0;left:0;
+    width:100vw;height:100vh;
+    object-fit:cover;
+    object-position:center top;
+    opacity:.85;
+    z-index:1;
+    pointer-events:none;
+}
+
+/* TEXT */
+.text-layer{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:15;
+}
+.text-layer h2{font-size:65px;color:#8a7a66}
+.text-layer p{font-size:45px;color:#8a7a66}
+
+/* PARTICLE */
+.particle{
+    position:absolute;
+    background:#ffffff;
+    border-radius:50%;
+    opacity:.9;
+    z-index:10;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+    .text-layer h2{font-size:38px}
+    .text-layer p{font-size:24px}
+    .popup{width:90%;padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup" id="popup">
+    <h1>范氏铃</h1>
+    <input id="passwordInput" type="password" placeholder="请输入密码">
+    <br><br>
+    <button onclick="checkPassword()">确定</button>
+</div>
+
+<div class="bubble-container" id="bubbleContainer"></div>
+
+<div class="particle-container" id="particleContainer">
+    <img src="LINK_ANH_PUBLIC_CUA_BAN" class="couple-img">
+    <div class="text-layer">
+        <h2>范氏铃</h2>
+        <p>Happy Birthday</p>
+    </div>
+</div>
+
+<script>
+const blessings=[
+"范氏铃生辰吉乐🎂","愿君岁岁平安✨","所念皆如愿💖",
+"未来可期🌟","岁岁常欢愉🎉","一生被爱❤️"
+];
+
+function checkPassword(){
+    if(passwordInput.value==="0106"){
+        popup.style.display="none";
+        showBubbles();
+    }else alert("密码错误");
+}
+
+function showBubbles(){
+    bubbleContainer.style.display="block";
+    blessings.forEach((t,i)=>{
+        setTimeout(()=>{
+            const b=document.createElement("div");
+            b.className="bubble";
+            b.innerText=t;
+            b.style.left=Math.random()*70+"%";
+            b.style.top=Math.random()*80+"%";
+            bubbleContainer.appendChild(b);
+            if(i===blessings.length-1){
+                setTimeout(()=>{
+                    bubbleContainer.style.display="none";
+                    showParticles();
+                },2000);
+            }
+        },i*350);
+    });
+}
+
+function showParticles(){
+    particleContainer.style.display="block";
+    const count=innerWidth<768?400:800;
+    for(let i=0;i<count;i++){
+        const p=document.createElement("div");
+        p.className="particle";
+        p.style.width=p.style.height=Math.random()*4+2+"px";
+        p.style.left=Math.random()*innerWidth+"px";
+        p.style.top=Math.random()*innerHeight+"px";
+        particleContainer.appendChild(p);
+    }
+}
+</script>
+
+</body>
+</html>
